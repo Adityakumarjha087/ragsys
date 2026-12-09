@@ -108,7 +108,15 @@ class RedisCache:
         except Exception as exc:
             log.warning("cache.get_failed", error=str(exc))
             return None
-        return Answer.model_validate_json(payload) if payload else None
+        if not payload:
+            return None
+        try:
+            return Answer.model_validate_json(payload)
+        except ValueError as exc:
+            # e.g. written by an older release with a different Answer schema: treat as a miss
+            # (the next answer overwrites it) instead of failing the request.
+            log.warning("cache.decode_failed", key=key, error=str(exc))
+            return None
 
     async def set(self, key: str, answer: Answer, ttl_seconds: int) -> None:
         try:

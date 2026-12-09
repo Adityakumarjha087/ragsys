@@ -69,6 +69,15 @@ class TestRedisCache:
         assert 0 < await cache._redis.ttl("k") <= 30
         assert await cache.ping()
 
+    async def test_unreadable_payload_is_a_miss(self) -> None:
+        cache = self._cache()
+        await cache._redis.set("old", b'{"query": "written by an older schema"}')
+        await cache._redis.set("junk", b"not json")
+        assert await cache.get("old") is None
+        assert await cache.get("junk") is None
+        await cache.set("old", ANSWER, 30)
+        assert await cache.get("old") == ANSWER
+
     async def test_failures_degrade_to_miss(self) -> None:
         cache = RedisCache("redis://127.0.0.1:1/0")  # nothing listening
         await cache.set("k", ANSWER, 30)
