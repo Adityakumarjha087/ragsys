@@ -139,7 +139,7 @@ make test-slow    # real ONNX embedder + both rerankers + Docling (downloads mod
 make check        # ruff + mypy --strict + all tests
 ```
 
-238 tests cover:
+324 fast tests (plus 12 slow ones with real models) cover:
 * chunker contracts (exact spans, full coverage, stable ids)
 * BM25 maths and identifier search
 * the blue/green alias swap
