@@ -7,6 +7,8 @@ harness that compares every configuration, and a streaming FastAPI service with
 caching, cost accounting and Langfuse tracing.
 
 Every design choice — and the measurement that drove it — is in **[DECISIONS.md](DECISIONS.md)**.
+How the pieces fit together (data flow, components, storage, deployment, environment
+variables) is in **[WORKFLOW.md](WORKFLOW.md)**.
 
 ```
                 ┌──────────── ingestion (offline job) ─────────────┐
